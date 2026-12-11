@@ -100,3 +100,24 @@ APK 輸出到 android/build/pocket-duel.apk，以本機 Android 開發金鑰簽�
 | 效能 | 記低系統 WebView 版本、螢幕更新率同裝置模式，連打 20 分鐘量度幀時間同發熱。 |
 
 桌面測試只覆蓋戰鬥模擬、渲染、瀏覽器輸入同存檔流程。真機幀率、續航、手掣延遲同喇叭音效仲要喺 RP6 量度。
+
+## Godot 版 · 卡魯先、淨係打副本（`godot/`）
+
+除咗上面嘅 HTML/JS 原型，呢個 repo 而家仲有一個 **Godot 4.4.1** 版本，喺
+[`godot/`](godot/)：
+
+- **卡魯先**：主角係卡魯（巨柱 / 擒抱投擲），唔係菲歐娜劍盾；**淨係打副本**，
+  冇城鎮、冇任務中心、冇 28 職業住。
+- **副本**：北方廢墟，三波——豺狼人、豺狼射手 + 豺狼壯漢、Boss 赤怒酋長
+  （600 HP，三階段：迴旋 / 直劈 + 衝鋒 / 狂暴連擊，部位破壞：頭盔、肩甲）。
+- **戰鬥**：普攻 x1–4 接唔同 Smash、抓取投擲（L1）、SP 爆發（R1）、閃避無敵幀、
+  耐力、輸入緩衝、打擊停頓。目標 Retroid Pocket 6，完全離線，繁體中文。
+- **復用**：Boss 迴旋 / 下砸時間、360° 迴旋、輸入緩衝 0.20 秒、Smash 連技規則、
+  存檔形狀同酋長顏色 / 比例參考數據，由上面 HTML 原型嘅 `combat.js` /
+  `models.js` 改編而來；詳見 [`godot/docs/REUSE_FROM_PROTOTYPE.md`](godot/docs/REUSE_FROM_PROTOTYPE.md)。
+  菲歐娜劍盾格擋、HTML/WebView 程式碼同靜態無骨架 GLB **沒有**移植。
+- **狀態（v0.1.1，2026-12-11）**：戰鬥測試 44 項、整合測試 19 項全部通過；
+  **Android APK 未匯出、RP6 實機未驗證**，匯出步驟見
+  [`godot/docs/RP6_GUIDE.md`](godot/docs/RP6_GUIDE.md)。
+
+兩個版本共存：根目錄係 HTML/JS 原型（菲歐娜），`godot/` 係 Godot 版（卡魯）。
