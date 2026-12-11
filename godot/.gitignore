@@ -1,0 +1,6 @@
+# Godot generated / local files — do not commit.
+.godot/
+*.apk
+*.aab
+*.keystore
+android/build/
